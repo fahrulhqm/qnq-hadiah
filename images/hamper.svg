@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-<rect width="400" height="400" fill="#f1f1f1"/>
+<rect width="400" height="400" fill="#f1eee8"/>
 <g transform="translate(0 0)">
-<g fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M120 190h160l-20 100H140z"/><path d="M140 190c0-70 120-70 120 0"/><path d="M130 220h140M135 250h130"/><path d="M175 150v-40M205 145v-50M232 155v-30"/></g>
-<text x="200" y="345" fill="#888" font-family="Poppins,Arial,sans-serif" font-size="18" text-anchor="middle">Photo coming soon</text>
+<g fill="none" stroke="#161412" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M120 190h160l-20 100H140z"/><path d="M140 190c0-70 120-70 120 0"/><path d="M130 220h140M135 250h130"/><path d="M175 150v-40M205 145v-50M232 155v-30"/></g>
+<text x="200" y="345" fill="#8a857c" font-family="Poppins,Arial,sans-serif" font-size="18" text-anchor="middle">Photo coming soon</text>
 </g>
 </svg>

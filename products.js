@@ -10,8 +10,14 @@ window.SHOP = {
   whatsapp: "60146225104",
   whatsappDisplay: "014-622 5104",
   area: "Ipoh, Perak",
-  // Photos that fade one after another at the top of the Home page (3 works best)
-  heroImages: ["images/money.svg", "images/chocolate.svg", "images/hamper.svg"],
+  // Photos that fade one after another at the top of the Home page (3 works best).
+  // "category" makes the caption under the photo (e.g. "Money Bouquet, from RM 59")
+  // and makes it link to that category.
+  heroSlides: [
+    { image: "images/money.svg", category: "money" },
+    { image: "images/chocolate.svg", category: "chocolate" },
+    { image: "images/hamper.svg", category: "hamper" }
+  ],
   // Orders must be placed at least this many days before the delivery date
   minNoticeDays: 3,
   // Most inspo photos a customer can upload with one order

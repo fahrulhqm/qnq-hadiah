@@ -86,17 +86,26 @@ If the site goes blank after an edit, you probably have a missing comma or quote
 ## 6. Photos
 
 - **Products:** square JPGs, about 1000 × 1000 px, under about 300 KB each (squoosh.app can shrink them). Upload them to `images/` in GitHub, then set e.g. `photos: ["images/money-1.jpg", "images/money-2.jpg"]`.
-- **Home banner slideshow:** list the photos in `heroImages` at the top of `products.js`, e.g. `heroImages: ["images/banner-1.jpg", "images/banner-2.jpg", "images/banner-3.jpg"]`. They fade every 4 seconds. Landscape (4:3) photos work best.
+- **Home banner slideshow:** edit `heroSlides` at the top of `products.js`, e.g. `{ image: "images/banner-1.jpg", category: "money" }`. Photos fade every 4 seconds. The caption under each photo (e.g. "Money Bouquet, from RM 59") and its link come from the `category`. Portrait photos (4:5) work best on phones; on computers the photo is shown square.
+- **Photo shape:** product and category photos are shown in portrait (4:5), so take them upright with the gift in the middle.
 - **Category tiles:** the `image` field in `window.CATEGORIES` (portrait 3:4 works best).
 - **Past orders and reviews:** in `window.REVIEWS`, set `photo`, `name`, `event` and `text`, and change `placeholder: true` to `false`. Only use real reviews, with the customer's permission.
 
-## 7. Other settings (top of `products.js`)
+## 7. Look and colours
+
+The site uses two fonts (Cormorant Garamond for headings, DM Sans for everything else) and these colours, set at the top of `styles.css`:
+- `--paper`: the warm white background
+- `--ink`: text and main buttons
+- `--gold`: the one accent colour (links, price notes, the selected filter)
+- `--gold-logo`: the logo
+
+## 8. Other settings (top of `products.js`)
 
 - `whatsapp`: `60146225104` (used for the "WhatsApp us" and confirmation buttons)
 - `minNoticeDays`: 3. If you change it, also change `MIN_NOTICE_DAYS` in `Code.gs`.
 - `maxInspoPhotos`: 3
 
-## 8. Own domain later
+## 9. Own domain later
 
 Buy a domain. Then, in GitHub, go to **Settings**, then **Pages**, then **Custom domain**, and follow your domain seller's DNS instructions. Nothing else changes.
 
