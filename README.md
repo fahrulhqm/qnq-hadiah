@@ -66,29 +66,31 @@ CallMeBot is a free third-party service. If an alert is ever late or missing, th
 ## 4. Managing orders
 
 - **Orders tab:** one row per order. Use the **Status** dropdown (New → Confirmed → Paid → Delivered, or Cancelled) to keep track.
-- **Order items tab:** one row per product. This is handy for counting how many bouquets to make for a date. You can filter by delivery date.
+- **Order items tab:** one row per product, including the chosen design and the cash amount per money bouquet. This is handy for counting how many to make, and how much cash to prepare, for a date. You can filter by delivery date.
 - **Inspo photos:** the links in the Orders row open them in Drive. Only you can see them.
 - Install the Google Sheets app on your phone to check orders anywhere.
 
 ## 5. Add or change a product
 
 1. In GitHub, open `products.js` and click ✏️.
-2. Each product is one block between `{` and `},` inside `window.PRODUCTS`. Copy a block to add a product, or delete one to remove it.
-   - `id`: a short unique name with dashes
-   - `category`: `"money"`, `"chocolate"` or `"hamper"`
-   - `price`: a number in RM, e.g. `59`. Use `null` for "Price on request". **The current prices are samples.**
-   - `priceNote`: an optional small line under the price, e.g. "+ cash amount of your choice"
-   - `featured`, `occasions`, `name`, `description`, `inside`: as shown in the samples, with `en` and `ms` text
+2. Each product is one block between `{` and `},` inside `window.PRODUCTS`. Copy a block from the same category to add a product, or delete one to remove it.
+   - `id`: a short unique name with dashes, e.g. `"fruit-basket-e"`
+   - `category`: `"hamper"`, `"money"`, `"fruit"` or `"bouquet"`
+   - `price`: the price in RM, e.g. `10.90`. Use `null` for "Price on request".
+   - **Money bouquets:** `price` is your fee (upah + bouquet + deco). Add `cash: true` so the cart asks for the cash amount and adds it to the total. `cashShown: 400` shows "Shown with RM 400", and `notesPerFlower: 5` shows "5 notes per flower".
+   - **Products with several designs:** list one photo per design and add `designs: true`. The cart then asks the customer to choose Design 1, Design 2 and so on (or a mix).
+   - `occasions`, `name`, `description`, `inside`: as in the other products, with `en` (English) and `ms` (Malay) text. The descriptions were written from your photos, so please check them.
 3. Click **Commit changes**. The live site updates in about a minute.
 
 If the site goes blank after an edit, you probably have a missing comma or quote mark `"` in your last change.
 
 ## 6. Photos
 
-- **Products:** square JPGs, about 1000 × 1000 px, under about 300 KB each (squoosh.app can shrink them). Upload them to `images/` in GitHub, then set e.g. `photos: ["images/money-1.jpg", "images/money-2.jpg"]`.
-- **Home banner slideshow:** edit `heroSlides` at the top of `products.js`, e.g. `{ image: "images/banner-1.jpg", category: "money" }`. Photos fade every 4 seconds. The caption under each photo (e.g. "Money Bouquet, from RM 59") and its link come from the `category`. Portrait photos (4:5) work best on phones; on computers the photo is shown square.
-- **Photo shape:** product and category photos are shown in portrait (4:5), so take them upright with the gift in the middle.
-- **Category tiles:** the `image` field in `window.CATEGORIES` (portrait 3:4 works best).
+- **Products:** JPGs about 1000 px tall, under about 200 KB each (squoosh.app can shrink them). Upload them to `images/products/` in GitHub, then set e.g. `photos: ["images/products/fruit-basket-e.jpg"]`. The first photo is the main one.
+- **Photo shape:** photos are shown in portrait (4:5), so take them upright with the gift in the middle.
+- **Home banner slideshow:** edit `heroSlides` at the top of `products.js`, e.g. `{ image: "images/products/fruit-basket-a.jpg", category: "fruit" }`. Photos fade every 4 seconds. The caption under each photo (e.g. "Fruit Baskets, from RM 50") and its link come from the `category`.
+- **Category rows on Home:** the `image` field in `window.CATEGORIES`.
+- **Logo:** `images/logo.jpg` (footer), plus `favicon-32.png`, `favicon-48.png` and `apple-touch-icon.png` (the browser tab and phone home-screen icons).
 - **Past orders and reviews:** in `window.REVIEWS`, set `photo`, `name`, `event` and `text`, and change `placeholder: true` to `false`. Only use real reviews, with the customer's permission.
 
 ## 7. Look and colours
@@ -101,7 +103,8 @@ The site uses two fonts (Cormorant Garamond for headings, DM Sans for everything
 
 ## 8. Other settings (top of `products.js`)
 
-- `whatsapp`: `60146225104` (used for the "WhatsApp us" and confirmation buttons)
+- `whatsapp` and `whatsappDisplay`: the WhatsApp number used everywhere on the site (footer, "WhatsApp us" links and the order confirmation button). It's set to the testing number 014-622 5104 for now.
+- `instagram`, `instagramName`, `facebook`, `facebookName`: the social links at the bottom of every page. Leave a link as `""` to hide it.
 - `minNoticeDays`: 3. If you change it, also change `MIN_NOTICE_DAYS` in `Code.gs`.
 - `maxInspoPhotos`: 3
 
