@@ -29,7 +29,7 @@ window.SHOP = {
   maxInspoPhotos: 3,
   // Paste your Google Apps Script "Web app URL" here (see README, part 2).
   // While this is empty the site runs in PREVIEW mode: orders are NOT saved anywhere.
-  orderEndpoint: ""
+  orderEndpoint: "https://script.google.com/macros/s/AKfycbyMizR-44nZ8uQwCdGNHCQNDJ4VnhEf7LB7xtUt4T1PK_DR3TkowfV5MWcLsMD6SaO6/exec"
 };
 
 /* Categories shown as tabs and rows. `id` is used by products below. */
