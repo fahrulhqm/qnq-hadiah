@@ -22,7 +22,8 @@ const STATUSES = ['New', 'Confirmed', 'Paid', 'Delivered', 'Cancelled'];
 
 const ORDER_HEADERS = ['Order no', 'Received', 'Status', 'Customer name', 'Customer WhatsApp', 'Occasion',
   'Delivery date', 'Recipient name', 'Recipient phone', 'Address', 'Items', 'Est. total (RM)', 'Inspo photos', 'Language'];
-const ITEM_HEADERS = ['Order no', 'Delivery date', 'Product', 'Qty', 'Unit price (RM)', 'Subtotal (RM)', 'Description'];
+const ITEM_HEADERS = ['Order no', 'Delivery date', 'Product', 'Qty', 'Unit price (RM)', 'Subtotal incl. cash (RM)', 'Description',
+  'Design', 'Cash per bouquet (RM)'];
 
 /* ---------- Run this once from the editor (select "setup" and press Run) ---------- */
 function setup() {
@@ -64,7 +65,8 @@ function doPost(e) {
     const orders = getSheet_(ss, ORDERS, ORDER_HEADERS);
     const items = getSheet_(ss, ITEMS, ITEM_HEADERS);
 
-    const itemsText = o.items.map(i => `${i.name} × ${i.qty}` + (i.note ? ` — ${i.note}` : '')).join('\n');
+    const itemsText = o.items.map(i => `${i.name} × ${i.qty}` + (i.design ? ` [${i.design}]` : '') +
+      (i.cash ? ` + RM ${i.cash} cash each` : '') + (i.note ? ` — ${i.note}` : '')).join('\n');
     orders.appendRow([
       orderNo, new Date(), 'New', text_(o.name), text_(o.phone), text_(o.occasion),
       o.deliveryDate, text_(o.recipientName), text_(o.recipientPhone), text_(o.address),
@@ -77,7 +79,7 @@ function doPost(e) {
 
     o.items.forEach(i => {
       items.appendRow([orderNo, o.deliveryDate, text_(i.name), i.qty, i.price == null ? '' : i.price,
-        i.price == null ? '' : i.price * i.qty, text_(i.note)]);
+        i.price == null ? '' : (i.price + (i.cash || 0)) * i.qty, text_(i.note), text_(i.design), i.cash || '']);
       items.getRange(items.getLastRow(), 2).setNumberFormat('ddd, d mmm yyyy');
     });
 
@@ -107,7 +109,14 @@ function check_(d) {
     const qty = Math.floor(Number(i.qty));
     if (!(qty >= 1 && qty <= 10000)) throw new Error('Bad quantity');
     const price = i.price == null ? null : Number(i.price);
-    return { name: str(i.name, 100), qty, price: isFinite(price) ? price : null, note: str(i.note, 500) };   // a description is required for every item
+    // money bouquets send the cash amount per bouquet; two-design products send the chosen design
+    let cash = null;
+    if (i.cash != null && i.cash !== '') {
+      cash = Math.floor(Number(i.cash));
+      if (!(cash >= 1 && cash <= 100000)) throw new Error('Bad cash amount');
+    }
+    const design = String(i.design || '').trim().slice(0, 40);
+    return { name: str(i.name, 100), qty, price: isFinite(price) ? price : null, note: str(i.note, 500), cash, design };   // a description is required for every item
   });
 
   const photos = (Array.isArray(d.photos) ? d.photos : []).slice(0, MAX_PHOTOS)
@@ -118,7 +127,7 @@ function check_(d) {
     deliveryDate: new Date(y, m - 1, day),
     recipientName: str(d.recipientName, 80), recipientPhone: phone(d.recipientPhone),
     address: str(d.address, 400), items, photos,
-    estimatedTotal: items.reduce((s, i) => s + (i.price == null ? 0 : i.price * i.qty), 0),
+    estimatedTotal: Math.round(items.reduce((s, i) => s + (i.price == null ? 0 : (i.price + (i.cash || 0)) * i.qty), 0) * 100) / 100,
     lang: d.lang === 'ms' ? 'BM' : 'EN'
   };
 }
@@ -160,6 +169,10 @@ function getSheet_(ss, name, headers) {
     sh.getRange(1, 1, 1, headers.length).setFontWeight('bold').setBackground('#111111').setFontColor('#ffffff');
     sh.setFrozenRows(1);
     sh.getRange('A:Z').setWrap(true).setVerticalAlignment('top');
+  } else if (sh.getLastColumn() < headers.length) {
+    // an older sheet: add any new column headings on the right
+    sh.getRange(1, 1, 1, headers.length).setValues([headers])
+      .setFontWeight('bold').setBackground('#111111').setFontColor('#ffffff');
   }
   return sh;
 }
@@ -176,8 +189,9 @@ function alertText_(orderNo, o, photoCount, sheetUrl) {
     `🛍️ New order ${orderNo}`,
     `Delivery: ${date}`,
     '',
-    ...o.items.map(i => `• ${i.name} × ${i.qty}` + (i.note ? `\n   ${i.note}` : '')),
-    `Est. total: RM ${o.estimatedTotal}`,
+    ...o.items.map(i => `• ${i.name} × ${i.qty}` + (i.design ? `\n   ${i.design}` : '') +
+      (i.cash ? `\n   Cash: RM ${i.cash} each` : '') + (i.note ? `\n   ${i.note}` : '')),
+    `Est. total: RM ${o.estimatedTotal.toFixed(2)}`,
     '',
     `Customer: ${o.name} (${o.phone})`,
     `Occasion: ${o.occasion}`,
